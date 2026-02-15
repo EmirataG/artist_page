@@ -1,8 +1,15 @@
 import type { StaticImageData } from "next/image";
 
+// ALBUMS ARTWORKS
 import thoughtdriftsArt from "@/public/images/Thoughtdrifts.jpg";
 import waltzesForQuietHoursArt from "@/public/images/Waltzes for Quiet Hours.png";
+
+// SINGLES ARTWORKS
 import stargazeArt from "@/public/images/Stargaze.jpeg";
+import hallwayLoveArt from "@/public/images/HallwayLove.jpg";
+import nightOnTheStraitArt from "@/public/images/NightOnTheStrait.jpg";
+import saltyTilesArt from "@/public/images/SaltyTiles.jpg";
+import toTheNightArt from "@/public/images/ToTheNight.jpg";
 
 export interface Album {
   title: string;
@@ -97,6 +104,49 @@ export const albums: Album[] = [
 
 export const singles: Piece[] = [
   {
+    title: "To the Night",
+    artwork: toTheNightArt,
+    audioSrc: "to_the_night.mp3",
+    links: {
+      spotify: "/",
+      youtube: "https://music.youtube.com/watch?v=AYGQgqXhYpM",
+      appleMusic: "http://itunes.apple.com/album/id/1877264764",
+    },
+  },
+  // {
+  //   title: "Hallway Love",
+  //   artwork: hallwayLoveArt,
+  //   audioSrc: "hallway_love.mp3",
+  //   links: {
+  //     spotify: "/",
+  //     youtube: "https://music.youtube.com/watch?v=gas4AOdBCa8",
+  //     appleMusic: "http://itunes.apple.com/album/id/1877249546",
+  //   },
+  // },
+  // {
+  //   title: "Night On the Strait",
+  //   artwork: nightOnTheStraitArt,
+  //   audioSrc: "night_on_the_strait.mp3",
+  //   links: {
+  //     spotify:
+  //       "https://open.spotify.com/album/7sORPGZXs5QjRZM9Mgs7We?si=QXz2JfEgSQ2QUGQNT_efpQ",
+  //     youtube: "https://music.youtube.com/watch?v=EZeHqymTejA",
+  //     appleMusic:
+  //       "https://music.apple.com/us/album/night-on-the-strait-single/1875174395",
+  //   },
+  // },
+  // {
+  //   title: "Salty Tiles",
+  //   artwork: saltyTilesArt,
+  //   audioSrc: "salty_tiles.mp3",
+  //   links: {
+  //     spotify:
+  //       "https://open.spotify.com/album/6Hqlv4ke6uQ161yAYiRue7?si=7CD0kCqWQFS083iX03UEIQ",
+  //     youtube: "https://music.youtube.com/watch?v=91sEUegk80s",
+  //     appleMusic: "http://itunes.apple.com/album/id/1877249780",
+  //   },
+  // },
+  {
     title: "Stargaze",
     artwork: stargazeArt,
     audioSrc: null,
@@ -130,4 +180,4 @@ export const mockWorks: MockWork[] = [
 export const bio: string =
   "Hello there! I think that music says nothing but tells everyone something different.🤔 I hope my music tells you something... 🌽";
 
-export const releaseToBeAnounced: Album = albums[0];
+export const releasesToBeAnounced: (Album | Piece)[] = [singles[0]];

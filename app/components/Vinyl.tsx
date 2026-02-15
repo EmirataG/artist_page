@@ -2,9 +2,17 @@
 import { FaPlay } from "react-icons/fa6";
 
 import { FaPause } from "react-icons/fa6";
-import { Piece } from "@/data";
+import { FaArrowCircleRight } from "react-icons/fa";
+import { FaArrowCircleLeft } from "react-icons/fa";
 
-import React, { useState, useRef, useEffect } from "react";
+import { Piece } from "@/data";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  Dispatch,
+  SetStateAction,
+} from "react";
 
 /**
  * An interactive, spinning vinyl record component that plays audio.
@@ -19,10 +27,16 @@ const Vinyl = ({
   piece,
   size,
   labelColor,
+  workIndex,
+  isLast,
+  changePiece,
 }: {
   piece: Piece;
   size: number;
   labelColor: string;
+  workIndex: number;
+  isLast: boolean;
+  changePiece: Dispatch<SetStateAction<number>>;
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -164,23 +178,51 @@ const Vinyl = ({
         </svg>
       </div>
 
-      <button
-        className=""
-        onClick={togglePlayPause}
-        aria-label={isPlaying ? "Pause" : "Play"}
-      >
-        {isPlaying ? (
-          <FaPause
+      <section className="flex justify-around w-full">
+        <button
+          className={workIndex === 0 ? `invisible` : ""}
+          onClick={() => {
+            if (workIndex != 0) {
+              changePiece(workIndex - 1);
+            }
+          }}
+        >
+          <FaArrowCircleLeft
             color="black"
-            className="size-12 hover:scale-105 active:scale-95 duration-300"
+            className="size-8 hover:scale-105 active:scale-95 duration-300"
           />
-        ) : (
-          <FaPlay
+        </button>
+        <button
+          className=""
+          onClick={togglePlayPause}
+          aria-label={isPlaying ? "Pause" : "Play"}
+        >
+          {isPlaying ? (
+            <FaPause
+              color="black"
+              className="size-12 hover:scale-105 active:scale-95 duration-300"
+            />
+          ) : (
+            <FaPlay
+              color="black"
+              className="size-12 hover:scale-105 active:scale-95 duration-300"
+            />
+          )}
+        </button>
+        <button
+          className={isLast ? `invisible` : ""}
+          onClick={() => {
+            if (!isLast) {
+              changePiece(workIndex + 1);
+            }
+          }}
+        >
+          <FaArrowCircleRight
             color="black"
-            className="size-12 hover:scale-105 active:scale-95 duration-300"
+            className="size-8 hover:scale-105 active:scale-95 duration-300"
           />
-        )}
-      </button>
+        </button>
+      </section>
     </div>
   );
 };

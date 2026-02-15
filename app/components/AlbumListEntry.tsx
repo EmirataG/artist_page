@@ -21,11 +21,10 @@ const AlbumListEntry = ({ album }: { album: Album }) => {
         {/* 2. Added a relative container to position the overlay */}
         <div className="relative rounded-md hover:scale-101 duration-300 active:scale-99 cursor-pointer">
           <Image
-            className="rounded-md select-none"
+            className="rounded-md select-none object-cover"
             width={288}
             height={288}
             src={album.artwork}
-            objectFit="cover"
             alt={`cover art for the ${album.title} album`}
             // 3. Click handler to show the overlay
             onClick={() => setIsOverlayVisible(true)}

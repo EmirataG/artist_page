@@ -45,9 +45,8 @@ const SinglesListEntry = ({ piece }: { piece: Piece }) => {
       {/* This relative container is the parent for the overlay */}
       <div className="relative hover:scale-101 duration-300 active:scale-99 cursor-pointer">
         <Image
-          className="size-72 rounded-md select-none"
+          className="size-72 rounded-md select-none object-cover"
           src={piece.artwork!}
-          objectFit="cover"
           alt={`cover art for ${piece.title}`}
           onClick={handleOpenOverlay}
         />

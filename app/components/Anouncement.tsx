@@ -9,9 +9,12 @@ import LinkIcon from "./LinkIcon";
 
 import { type Album, type Piece } from "@/data";
 
-const Anouncement = ({ work }: { work: Album | Piece }) => {
+const Anouncement = ({ works }: { works: (Album | Piece)[] }) => {
+  const [workIndex, setWorkIndex] = useState<number>(0);
+  const work = works[workIndex];
+  const numWorks = works.length;
   const [vinylPieceIndex, setVinylPieceIndex] = useState<number>(
-    "tracks" in work ? 0 : -1
+    "tracks" in work ? 0 : -1,
   );
   const vinylPiece = "tracks" in work ? work.tracks[vinylPieceIndex] : work;
   // defining a track list component for convenience
@@ -63,9 +66,8 @@ const Anouncement = ({ work }: { work: Album | Piece }) => {
         <div className="shrink-0">
           <Image
             src={work.artwork!}
-            style={{ objectFit: "cover" }}
             alt={`cover art for ${work.title}`}
-            className="size-full sm:size-96 rounded-t-md rounded-b-none sm:rounded-r-none sm:rounded-l-md"
+            className="size-full sm:size-96 rounded-t-md rounded-b-none sm:rounded-r-none sm:rounded-l-md object-cover"
           />
         </div>
         <Vinyl
@@ -73,6 +75,9 @@ const Anouncement = ({ work }: { work: Album | Piece }) => {
           piece={vinylPiece}
           size={250}
           labelColor="#ef4444"
+          workIndex={workIndex}
+          isLast={workIndex === numWorks - 1}
+          changePiece={setWorkIndex}
         />
       </div>
       <div className="p-4 text-center grow hidden sm:block">

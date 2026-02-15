@@ -49,3 +49,7 @@ html {
 ::-webkit-scrollbar-corner {
   background-color: transparent;
 }
+
+button {
+  cursor: pointer;
+}
