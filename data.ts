@@ -123,29 +123,29 @@ export const singles: Piece[] = [
   //     appleMusic: "http://itunes.apple.com/album/id/1877249546",
   //   },
   // },
-  // {
-  //   title: "Night On the Strait",
-  //   artwork: nightOnTheStraitArt,
-  //   audioSrc: "night_on_the_strait.mp3",
-  //   links: {
-  //     spotify:
-  //       "https://open.spotify.com/album/7sORPGZXs5QjRZM9Mgs7We?si=QXz2JfEgSQ2QUGQNT_efpQ",
-  //     youtube: "https://music.youtube.com/watch?v=EZeHqymTejA",
-  //     appleMusic:
-  //       "https://music.apple.com/us/album/night-on-the-strait-single/1875174395",
-  //   },
-  // },
-  // {
-  //   title: "Salty Tiles",
-  //   artwork: saltyTilesArt,
-  //   audioSrc: "salty_tiles.mp3",
-  //   links: {
-  //     spotify:
-  //       "https://open.spotify.com/album/6Hqlv4ke6uQ161yAYiRue7?si=7CD0kCqWQFS083iX03UEIQ",
-  //     youtube: "https://music.youtube.com/watch?v=91sEUegk80s",
-  //     appleMusic: "http://itunes.apple.com/album/id/1877249780",
-  //   },
-  // },
+  {
+    title: "Night On the Strait",
+    artwork: nightOnTheStraitArt,
+    audioSrc: "night_on_the_strait.mp3",
+    links: {
+      spotify:
+        "https://open.spotify.com/album/7sORPGZXs5QjRZM9Mgs7We?si=QXz2JfEgSQ2QUGQNT_efpQ",
+      youtube: "https://music.youtube.com/watch?v=EZeHqymTejA",
+      appleMusic:
+        "https://music.apple.com/us/album/night-on-the-strait-single/1875174395",
+    },
+  },
+  {
+    title: "Salty Tiles",
+    artwork: saltyTilesArt,
+    audioSrc: "salty_tiles.mp3",
+    links: {
+      spotify:
+        "https://open.spotify.com/album/6Hqlv4ke6uQ161yAYiRue7?si=7CD0kCqWQFS083iX03UEIQ",
+      youtube: "https://music.youtube.com/watch?v=91sEUegk80s",
+      appleMusic: "http://itunes.apple.com/album/id/1877249780",
+    },
+  },
   {
     title: "Stargaze",
     artwork: stargazeArt,
@@ -180,4 +180,4 @@ export const mockWorks: MockWork[] = [
 export const bio: string =
   "Hello there! I think that music says nothing but tells everyone something different.🤔 I hope my music tells you something... 🌽";
 
-export const releasesToBeAnounced: (Album | Piece)[] = [singles[0]];
+export const releasesToBeAnounced: (Album | Piece)[] = singles.slice(0, 3);
