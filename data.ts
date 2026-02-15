@@ -108,7 +108,8 @@ export const singles: Piece[] = [
     artwork: toTheNightArt,
     audioSrc: "to_the_night.mp3",
     links: {
-      spotify: "/",
+      spotify:
+        "https://open.spotify.com/album/4ilxHxEbbVVs2qMUgvYlsv?si=-T6LH3nbQh6EcHq_tMSL_g",
       youtube: "https://music.youtube.com/watch?v=AYGQgqXhYpM",
       appleMusic: "http://itunes.apple.com/album/id/1877264764",
     },
