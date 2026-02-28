@@ -104,6 +104,17 @@ export const albums: Album[] = [
 
 export const singles: Piece[] = [
   {
+    title: "Hallway Love",
+    artwork: hallwayLoveArt,
+    audioSrc: "hallway_love.mp3",
+    links: {
+      spotify:
+        "https://open.spotify.com/album/0NIgr2d7e6Fxpr8fasNWmM?si=pBhx1gZUT0O9SRPAzJ0APw",
+      youtube: "https://music.youtube.com/watch?v=gas4AOdBCa8",
+      appleMusic: "http://itunes.apple.com/album/id/1877249546",
+    },
+  },
+  {
     title: "To the Night",
     artwork: toTheNightArt,
     audioSrc: "to_the_night.mp3",
@@ -114,16 +125,6 @@ export const singles: Piece[] = [
       appleMusic: "http://itunes.apple.com/album/id/1877264764",
     },
   },
-  // {
-  //   title: "Hallway Love",
-  //   artwork: hallwayLoveArt,
-  //   audioSrc: "hallway_love.mp3",
-  //   links: {
-  //     spotify: "/",
-  //     youtube: "https://music.youtube.com/watch?v=gas4AOdBCa8",
-  //     appleMusic: "http://itunes.apple.com/album/id/1877249546",
-  //   },
-  // },
   {
     title: "Night On the Strait",
     artwork: nightOnTheStraitArt,
@@ -181,4 +182,4 @@ export const mockWorks: MockWork[] = [
 export const bio: string =
   "Hello there! I think that music says nothing but tells everyone something different.🤔 I hope my music tells you something... 🌽";
 
-export const releasesToBeAnounced: (Album | Piece)[] = singles.slice(0, 3);
+export const releasesToBeAnounced: (Album | Piece)[] = singles.slice(0, 4);
